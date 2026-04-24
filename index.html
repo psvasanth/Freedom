@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Victory — Freedom Recovery</title>
+<meta name="description" content="365-day freedom recovery tracker with daily motivation"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Victory"/>
+<meta name="theme-color" content="#eef0fa"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="icon" href="icon-192.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#eef0fa;--surface:#fff;--surface2:#f6f7ff;
+  --border:#e2e6f5;--border2:#cdd4ef;
+  --blue:#2563ff;--blue-light:#eef1ff;--blue-mid:#93a8ff;--blue-dim:#c7d0ff;--blue-dark:#1241cc;
+  --text:#0d1333;--text2:#4a5480;--text3:#9ba5c9;
+  --danger:#ef4444;--success:#10b981;
+  --ff:'Sora',sans-serif;--fm:'Space Mono',monospace;
+  --r:18px;--rs:12px;
+  --sh:0 2px 14px rgba(37,99,255,.07);--sh-md:0 4px 24px rgba(37,99,255,.12);--sh-lg:0 8px 40px rgba(37,99,255,.18)
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--ff);font-size:15px;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-overflow-scrolling:touch}
+#app{display:flex;height:100%;height:100dvh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:210px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:30px 0 24px;box-shadow:2px 0 16px rgba(37,99,255,.04)}
+.logo-wrap{padding:0 20px 24px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.logo-mark{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.logo-icon{width:34px;height:34px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(37,99,255,.35)}
+.logo-name{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.logo-sub{font-family:var(--fm);font-size:8px;color:var(--text3);letter-spacing:2px;padding-left:44px}
+.nav{flex:1;display:flex;flex-direction:column;gap:2px;padding:0 10px}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--rs);border:none;background:none;color:var(--text3);font-family:var(--ff);font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;width:100%;text-align:left}
+.ni:hover{color:var(--text2);background:var(--surface2)}
+.ni.on{color:var(--blue);background:var(--blue-light)}
+.ni-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.ni.on .ni-icon{background:var(--blue);box-shadow:0 2px 8px rgba(37,99,255,.3)}
+.ni.on .ni-icon svg{stroke:#fff}
+.sidebar-foot{padding:16px 20px 0;border-top:1px solid var(--border);margin-top:auto}
+.sb-lbl{font-family:var(--fm);font-size:8px;color:var(--text3);letter-spacing:2px;margin-bottom:3px}
+.sb-val{font-size:24px;font-weight:700;color:var(--blue);line-height:1}
+.sb-of{font-family:var(--fm);font-size:9px;color:var(--text3);margin-top:2px}
+
+/* MAIN */
+.main{flex:1;height:100%;overflow-y:auto;overflow-x:hidden;background:var(--bg);-webkit-overflow-scrolling:touch}
+.main::-webkit-scrollbar{width:4px}
+.main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+.screen{display:none}.screen.on{display:block}
+.wrap{max-width:560px;margin:0 auto;padding:32px 22px 120px}
+
+/* HOME */
+.home-wrap{max-width:460px;margin:0 auto;padding:28px 18px 120px;display:flex;flex-direction:column;gap:12px}
+
+/* HERO */
+.hero-card{background:var(--blue);border-radius:var(--r);padding:24px;display:flex;align-items:center;gap:20px;box-shadow:var(--sh-lg);position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.hero-card::after{content:'';position:absolute;right:20px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.ring-wrap{position:relative;width:100px;height:100px;flex-shrink:0}
+.ring-svg{width:100%;height:100%}
+.ring-track{fill:none;stroke:rgba(255,255,255,.15);stroke-width:7}
+.ring-fill{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:263.89;stroke-dashoffset:263.89;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1)}
+.ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ri-num{font-size:28px;font-weight:700;color:#fff;line-height:1}
+.ri-lbl{font-family:var(--fm);font-size:7px;color:rgba(255,255,255,.55);letter-spacing:2px;margin-top:1px}
+.hero-info{flex:1;min-width:0}
+.hero-pct{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.55);letter-spacing:1.5px;margin-bottom:5px}
+.hero-phase{font-size:19px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:4px}
+.hero-desc{font-size:11.5px;color:rgba(255,255,255,.68);line-height:1.55}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat-card{background:var(--surface);border-radius:var(--rs);border:1px solid var(--border);padding:14px 10px;text-align:center;box-shadow:var(--sh)}
+.stat-em{font-size:15px;margin-bottom:3px;display:block}
+.stat-val{font-size:24px;font-weight:700;color:var(--blue);line-height:1;margin-bottom:2px}
+.stat-val.muted{color:var(--text2)}
+.stat-lbl{font-family:var(--fm);font-size:7.5px;color:var(--text3);letter-spacing:1.5px}
+
+/* COMMIT */
+.commit-btn{width:100%;padding:14px 20px;border-radius:var(--rs);border:none;background:var(--blue);color:#fff;font-family:var(--ff);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 18px rgba(37,99,255,.32)}
+.commit-btn:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 6px 22px rgba(37,99,255,.4)}
+.commit-btn:active{transform:none}
+.commit-btn.done{background:var(--success);box-shadow:0 4px 18px rgba(16,185,129,.28)}
+.commit-btn.done:hover{background:#0da271;box-shadow:0 6px 22px rgba(16,185,129,.38)}
+
+/* PHASE CARD */
+.phase-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:16px 18px;box-shadow:var(--sh);display:flex;align-items:flex-start;gap:12px}
+.phase-badge{flex-shrink:0;background:var(--blue-light);color:var(--blue);font-family:var(--fm);font-size:8px;letter-spacing:1.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--blue-dim);white-space:nowrap;margin-top:1px}
+.phase-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.phase-desc{font-size:11.5px;color:var(--text2);line-height:1.6}
+
+/* QUOTE CARD */
+.quote-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:18px 20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.quote-card::before{content:'\201C';position:absolute;right:14px;top:-12px;font-size:72px;color:var(--blue-dim);font-family:Georgia,serif;line-height:1;pointer-events:none;opacity:.45}
+.q-lbl{font-family:var(--fm);font-size:8px;color:var(--blue);letter-spacing:2px;margin-bottom:8px}
+.q-text{font-size:13px;font-weight:400;color:var(--text2);line-height:1.8;font-style:italic}
+.q-author{font-family:var(--fm);font-size:9px;color:var(--blue);letter-spacing:1px;margin-top:10px;text-align:right}
+
+/* INSTALL BANNER */
+.install-banner{background:linear-gradient(135deg,#1241cc,#2563ff);border-radius:var(--r);padding:16px 18px;display:none;align-items:center;gap:12px;box-shadow:var(--sh-lg);animation:bIn .4s cubic-bezier(.34,1.56,.64,1)}
+.install-banner.show{display:flex}
+@keyframes bIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.ib-body{flex:1}
+.ib-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.ib-sub{font-size:11px;color:rgba(255,255,255,.7)}
+.ib-btn{background:#fff;color:var(--blue);font-family:var(--ff);font-size:12px;font-weight:600;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;flex-shrink:0;transition:opacity .15s}
+.ib-btn:hover{opacity:.9}
+.ib-close{background:rgba(255,255,255,.15);border:none;color:#fff;font-size:16px;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1}
+
+/* PAGE HEADER */
+.pg-title{font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.5px;margin-bottom:3px}
+.pg-sub{font-family:var(--fm);font-size:9px;color:var(--text3);letter-spacing:.5px;margin-bottom:22px}
+
+/* CAL */
+.cal-nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-month{font-size:14px;font-weight:600;color:var(--text)}
+.cal-btns{display:flex;gap:6px}
+.cnbtn{width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;box-shadow:var(--sh)}
+.cnbtn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.cnbtn:disabled{opacity:.3;cursor:default;box-shadow:none}
+
+/* WEEK BANNER */
+.week-banner{display:none;align-items:center;gap:11px;padding:12px 15px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:var(--rs);margin-bottom:12px;box-shadow:0 4px 18px rgba(37,99,255,.25);animation:bIn .35s cubic-bezier(.34,1.56,.64,1)}
+.week-banner.show{display:flex}
+.wb-em{font-size:18px;flex-shrink:0}
+.wb-body{flex:1}
+.wb-title{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.75);letter-spacing:1.5px;margin-bottom:2px}
+.wb-sub{font-size:12px;font-weight:500;color:#fff}
+.wb-x{background:rgba(255,255,255,.18);border:none;color:#fff;font-size:16px;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1;flex-shrink:0}
+.wb-x:hover{background:rgba(255,255,255,.28)}
+
+/* CAL GRID */
+.cal-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cdn{text-align:center;font-family:var(--fm);font-size:8px;color:var(--text3);padding-bottom:7px;letter-spacing:.3px}
+.cd{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;cursor:pointer;transition:all .15s;color:var(--text3);border:1.5px solid transparent;position:relative}
+.cd.past{color:var(--border2);cursor:default}
+.cd.locked{color:var(--border);cursor:default}
+.cd.avail{color:var(--text2)}
+.cd.avail:hover{background:var(--blue-light);color:var(--blue);border-color:var(--blue-dim)}
+.cd.today{border-color:var(--blue);color:var(--blue);background:var(--blue-light);font-weight:700}
+.cd.win{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.cd.week-done-last::after{content:'✓';position:absolute;top:-5px;right:-4px;font-size:7px;font-family:var(--fm);background:var(--success);color:#fff;border-radius:4px;padding:1px 3px;line-height:1.5}
+
+/* LEGEND */
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cl-item{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:9px;color:var(--text3)}
+.cl-dot{width:9px;height:9px;border-radius:3px}
+
+/* MILESTONES */
+.ms-lbl{font-family:var(--fm);font-size:8px;color:var(--text3);letter-spacing:2px;margin-bottom:8px}
+.ms-list{display:flex;flex-direction:column;gap:5px}
+.ms-item{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:var(--rs);border:1px solid var(--border);background:var(--surface);box-shadow:var(--sh)}
+.ms-item.done{border-color:var(--blue-dim);background:var(--blue-light)}
+.ms-item.cur{border-color:var(--blue);background:var(--blue-light);box-shadow:0 2px 12px rgba(37,99,255,.14)}
+.ms-icon{width:26px;height:26px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-family:var(--fm);font-weight:700}
+.ms-icon.done{background:var(--blue);color:#fff}
+.ms-icon.cur{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(37,99,255,.35)}
+.ms-icon.future{background:var(--surface2);border:1px solid var(--border2);color:var(--text3)}
+.ms-label{font-size:13px;font-weight:500;flex:1;color:var(--text)}
+.ms-item.done .ms-label{color:var(--text2)}
+.ms-item.cur .ms-label{color:var(--blue)}
+.ms-day{font-family:var(--fm);font-size:9px;color:var(--text3)}
+.ms-item.done .ms-day,.ms-item.cur .ms-day{color:var(--blue)}
+
+/* SETTINGS */
+.sblock{margin-bottom:16px}
+.sb-label{font-family:var(--fm);font-size:8px;color:var(--text3);letter-spacing:2px;margin-bottom:8px}
+.srows{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh)}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2)}
+.srow:last-child{border-bottom:none}
+.sval{color:var(--blue);font-family:var(--fm);font-size:10px;font-weight:700}
+.pguide{display:flex;flex-direction:column;gap:5px}
+.pgi{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:13px 15px;box-shadow:var(--sh)}
+.pgr{font-family:var(--fm);font-size:8px;color:var(--blue);letter-spacing:1.5px;margin-bottom:3px}
+.pgt{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.pgd{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* INSTALL CARD IN SETTINGS */
+.install-card{display:flex;align-items:center;gap:14px;padding:16px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:var(--r);box-shadow:0 4px 20px rgba(37,99,255,.25)}
+.install-card-icon{font-size:26px;flex-shrink:0}
+.install-card-body{flex:1;min-width:0}
+.install-card-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:2px}
+.install-card-sub{font-size:11px;color:rgba(255,255,255,.75);line-height:1.5}
+.install-card-btn{background:#fff;color:var(--blue);font-family:var(--ff);font-size:12px;font-weight:700;border:none;border-radius:8px;padding:9px 16px;cursor:pointer;flex-shrink:0;transition:opacity .15s;white-space:nowrap}
+.install-card-btn:hover{opacity:.9}
+.install-card-btn:disabled{opacity:.5;cursor:default}
+.install-ios-hint{margin-top:10px;padding:14px;background:var(--blue-light);border:1px solid var(--blue-dim);border-radius:var(--rs)}
+.install-done{display:flex;align-items:center;gap:10px;padding:14px;background:#f0fdf9;border:1px solid #a7f3d0;border-radius:var(--rs);margin-top:10px}
+
+/* DATA BUTTONS */
+.data-btns{display:flex;flex-direction:column;gap:8px}
+.data-btn{width:100%;padding:13px 16px;border-radius:var(--rs);font-family:var(--ff);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);box-shadow:var(--sh)}
+.data-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.data-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(37,99,255,.28)}
+.data-btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.danger-btn{width:100%;padding:12px;background:transparent;border:1.5px solid var(--danger);border-radius:var(--rs);color:var(--danger);font-family:var(--ff);font-size:13px;font-weight:500;cursor:pointer;margin-top:8px;transition:background .15s}
+.danger-btn:hover{background:rgba(239,68,68,.05)}
+.file-input{display:none}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(13,19,51,.35);backdrop-filter:blur(8px);display:flex;align-items:flex-end;z-index:100}
+.modal-box{background:var(--surface);border-radius:var(--r) var(--r) 0 0;padding:22px 20px 34px;width:100%;max-width:500px;margin:0 auto;box-shadow:0 -8px 40px rgba(37,99,255,.12);animation:mup .25s cubic-bezier(.34,1.4,.64,1)}
+@keyframes mup{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:34px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 18px}
+.modal-date{font-size:19px;font-weight:700;color:var(--text);letter-spacing:-.3px;margin-bottom:3px}
+.modal-info{font-family:var(--fm);font-size:9px;color:var(--blue);letter-spacing:1.5px;margin-bottom:14px}
+.modal-card{background:var(--blue-light);border-radius:var(--rs);border:1px solid var(--blue-dim);padding:13px;margin-bottom:14px}
+.mc-lbl{font-family:var(--fm);font-size:8px;color:var(--blue);letter-spacing:2px;margin-bottom:5px}
+.mc-text{font-size:13px;color:var(--text);font-style:italic;margin-bottom:3px;line-height:1.5}
+.mc-sub{font-size:11px;color:var(--text2);line-height:1.5}
+.modal-tog-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:14px;font-size:13px;font-weight:500;color:var(--text)}
+.mtoggle{width:44px;height:24px;border-radius:12px;background:var(--border2);border:none;position:relative;cursor:pointer;transition:all .2s}
+.mtoggle.on{background:var(--blue)}
+.mthumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.mtoggle.on .mthumb{left:23px}
+.modal-actions{display:flex;gap:8px}
+.modal-save{flex:1;padding:12px;background:var(--blue);border:none;border-radius:var(--rs);color:#fff;font-family:var(--ff);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,255,.28);transition:all .15s}
+.modal-save:hover{background:var(--blue-dark)}
+.modal-cancel{padding:12px 18px;background:transparent;border:1.5px solid var(--border2);border-radius:var(--rs);color:var(--text2);font-family:var(--ff);font-size:13px;cursor:pointer}
+.modal-cancel:hover{border-color:var(--text3)}
+
+/* BOTTOM NAV */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--border);z-index:50;padding:8px 0;padding-bottom:max(10px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(37,99,255,.07)}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--text3);font-family:var(--ff);font-size:9px;font-weight:500;cursor:pointer;padding:4px 5px;transition:color .15s}
+.bni.on{color:var(--blue)}
+.bni-dot{width:4px;height:4px;border-radius:50%;background:var(--blue);margin:1px auto 0;opacity:0;transition:opacity .15s}
+.bni.on .bni-dot{opacity:1}
+
+/* TOAST */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--text);border-radius:var(--rs);padding:11px 18px;z-index:9999;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:#fff;box-shadow:0 8px 30px rgba(13,19,51,.22);animation:tup .3s cubic-bezier(.34,1.4,.64,1);white-space:nowrap;pointer-events:none;max-width:92vw}
+@keyframes tup{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* CONFETTI */
+.cov{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+.cp{position:absolute;width:7px;height:7px;animation:fall .9s ease forwards}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(90px) rotate(360deg);opacity:0}}
+
+@media(max-width:600px){
+  .sidebar{display:none}
+  .bnav{display:flex}
+  .home-wrap{padding:18px 14px 130px}
+  .wrap{padding:18px 14px 130px}
+  .hero-card{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:20px}
+  .hero-info{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<nav class="sidebar">
+  <div class="logo-wrap">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <span class="logo-name">Victory</span>
+    </div>
+    <div class="logo-sub">FREEDOM RECOVERY</div>
+  </div>
+  <div class="nav">
+    <button class="ni on" data-tab="home">
+      <div class="ni-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>Freedom
+    </button>
+    <button class="ni" data-tab="cal">
+      <div class="ni-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>Calendar
+    </button>
+    <button class="ni" data-tab="settings">
+      <div class="ni-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>Settings
+    </button>
+  </div>
+  <div class="sidebar-foot">
+    <div class="sb-lbl">CURRENT DAY</div>
+    <div class="sb-val" id="sb-day">1</div>
+    <div class="sb-of">of 365</div>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- FREEDOM -->
+  <section class="screen on" id="s-home">
+    <div class="home-wrap">
+
+      <div class="install-banner" id="install-banner">
+        <span style="font-size:22px">📲</span>
+        <div class="ib-body">
+          <div class="ib-title">Install Victory App</div>
+          <div class="ib-sub">Add to home screen for offline access</div>
+        </div>
+        <button class="ib-btn" id="install-btn">Install</button>
+        <button class="ib-close" onclick="document.getElementById('install-banner').classList.remove('show')">×</button>
+      </div>
+
+      <div class="hero-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 100 100">
+            <circle class="ring-track" cx="50" cy="50" r="42"/>
+            <circle class="ring-fill" id="ring" cx="50" cy="50" r="42"/>
+          </svg>
+          <div class="ring-inner">
+            <div class="ri-num" id="h-days">0</div>
+            <div class="ri-lbl">DAYS FREE</div>
+          </div>
+        </div>
+        <div class="hero-info">
+          <div class="hero-pct" id="rpct">0% COMPLETE</div>
+          <div class="hero-phase" id="hero-phase-title">The Hardest Stretch</div>
+          <div class="hero-desc" id="hero-phase-desc">Your brain is beginning to heal.</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-em" id="fire-icon">🔥</span>
+          <div class="stat-val" id="s-streak">0</div>
+          <div class="stat-lbl">STREAK</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-em">🏆</span>
+          <div class="stat-val muted" id="s-best">0</div>
+          <div class="stat-lbl">BEST</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-em">✅</span>
+          <div class="stat-val muted" id="h-total">0</div>
+          <div class="stat-lbl">WINS</div>
+        </div>
+      </div>
+
+      <button class="commit-btn" id="commit-btn" onclick="commit()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="commit-label">Mark today as a victory</span>
+      </button>
+
+      <div class="phase-card">
+        <div class="phase-badge" id="p-tag">PHASE 1</div>
+        <div>
+          <div class="phase-name" id="p-name">The Hardest Stretch</div>
+          <div class="phase-desc" id="p-desc">Days 1–14: Irritability and restlessness are signs your brain is healing.</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-lbl" id="q-lbl">TODAY'S QUOTE</div>
+        <div class="q-text" id="quote">Arise, awake, and stop not till the goal is reached.</div>
+        <div class="q-author" id="q-author">— Swami Vivekananda</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="screen" id="s-cal">
+    <div class="wrap">
+      <div class="pg-title">Calendar</div>
+      <div class="pg-sub" id="cal-sub">0 victories logged</div>
+      <div class="cal-nav-row">
+        <span class="cal-month" id="cmonth"></span>
+        <div class="cal-btns">
+          <button class="cnbtn" id="cprev" onclick="cMove(-1)">&#8249;</button>
+          <button class="cnbtn" id="cnext" onclick="cMove(1)">&#8250;</button>
+        </div>
+      </div>
+      <div class="week-banner" id="week-banner">
+        <span class="wb-em">🎉</span>
+        <div class="wb-body">
+          <div class="wb-title" id="wb-title">WEEK 1 COMPLETE</div>
+          <div class="wb-sub" id="wb-sub">Your first full week of freedom. That's real.</div>
+        </div>
+        <button class="wb-x" onclick="dismissBanner()">×</button>
+      </div>
+      <div class="cal-card">
+        <div class="cal-grid" id="cgrid"></div>
+      </div>
+      <div class="cal-legend">
+        <div class="cl-item"><div class="cl-dot" style="background:var(--blue)"></div>Victory</div>
+        <div class="cl-item"><div class="cl-dot" style="background:var(--blue-light);border:1.5px solid var(--blue)"></div>Today</div>
+        <div class="cl-item"><div class="cl-dot" style="background:var(--border)"></div>Available</div>
+        <div class="cl-item"><div class="cl-dot" style="background:var(--surface2);border:1px solid var(--border)"></div>Locked</div>
+      </div>
+      <div class="ms-lbl">MILESTONES</div>
+      <div class="ms-list" id="mslist"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="s-settings">
+    <div class="wrap">
+      <div class="pg-title">Settings</div>
+      <div class="pg-sub">Your journey & data</div>
+
+      <div class="sblock">
+        <div class="sb-label">JOURNEY</div>
+        <div class="srows">
+          <div class="srow"><span>Start date</span><span class="sval">Apr 14, 2026</span></div>
+          <div class="srow"><span>Program end</span><span class="sval">Apr 14, 2027</span></div>
+          <div class="srow"><span>Days remaining</span><span class="sval" id="s-remain">—</span></div>
+          <div class="srow"><span>Current phase</span><span class="sval" id="s-phase">—</span></div>
+          <div class="srow"><span>Total victories</span><span class="sval" id="s-total">0</span></div>
+          <div class="srow"><span>Best streak</span><span class="sval" id="s-best-set">0 days</span></div>
+        </div>
+      </div>
+
+      <div class="sblock">
+        <div class="sb-label">DATA BACKUP</div>
+        <div class="data-btns">
+          <button class="data-btn primary" onclick="exportData()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Progress (JSON)
+          </button>
+          <button class="data-btn" onclick="document.getElementById('file-input').click()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import Progress (JSON)
+          </button>
+          <input type="file" id="file-input" class="file-input" accept=".json" onchange="importData(event)"/>
+        </div>
+      </div>
+
+      <div class="sblock">
+        <div class="sb-label">PHASE GUIDE</div>
+        <div class="pguide">
+          <div class="pgi"><div class="pgr">DAYS 1–14</div><div class="pgt">The Hardest Stretch</div><div class="pgd">Irritability and restlessness are normal signals of healing. Your brain is rewiring.</div></div>
+          <div class="pgi"><div class="pgr">DAYS 15–45</div><div class="pgt">The Resettling</div><div class="pgd">Brain recalibrates. Focus and clarity slowly return. The storm is passing.</div></div>
+          <div class="pgi"><div class="pgr">3–6 MONTHS</div><div class="pgt">Visible Transformation</div><div class="pgd">Genuine change becomes visible. Energy, confidence and presence rebuild.</div></div>
+          <div class="pgi"><div class="pgr">1 YEAR</div><div class="pgt">New Self</div><div class="pgd">You will not recognise the old version of yourself. That is the whole point.</div></div>
+        </div>
+      </div>
+
+      <div class="sblock">
+        <div class="sb-label">INSTALL APP</div>
+        <div class="install-card" id="install-card">
+          <div class="install-card-icon">📲</div>
+          <div class="install-card-body">
+            <div class="install-card-title">Add to Home Screen</div>
+            <div class="install-card-sub">Install Victory for offline access and a native app experience.</div>
+          </div>
+          <button class="install-card-btn" id="install-settings-btn" onclick="triggerInstall()">Install</button>
+        </div>
+        <div class="install-ios-hint" id="install-ios-hint" style="display:none">
+          <div style="font-size:13px;color:var(--text2);line-height:1.6">
+            On iPhone: tap <strong>Share</strong> <span style="font-size:16px">⬆️</span> in Safari → then tap <strong>"Add to Home Screen"</strong>
+          </div>
+        </div>
+        <div class="install-done" id="install-done" style="display:none">
+          <span style="font-size:18px">✅</span>
+          <span style="font-size:13px;color:var(--success);font-weight:500">App is installed!</span>
+        </div>
+      </div>
+
+      <div class="sblock">
+        <div class="sb-label">DANGER ZONE</div>
+        <button class="danger-btn" onclick="if(confirm('Reset all data? This cannot be undone.'))resetAll()">Reset all data</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-date" id="md-date"></div>
+    <div class="modal-info" id="md-info"></div>
+    <div class="modal-card">
+      <div class="mc-lbl">COMMITMENT</div>
+      <div class="mc-text">I stayed free today. I chose a better version of myself.</div>
+      <div class="mc-sub" id="md-phase"></div>
+    </div>
+    <div class="modal-tog-row">
+      <span>Mark this day as a victory</span>
+      <div class="mtoggle" id="mtoggle" onclick="mToggle()"><div class="mthumb"></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-save" onclick="mSave()">Save</button>
+      <button class="modal-cancel" onclick="mClose()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bni on" data-tab="home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    <span>Freedom</span><div class="bni-dot"></div>
+  </button>
+  <button class="bni" data-tab="cal">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Calendar</span><div class="bni-dot"></div>
+  </button>
+  <button class="bni" data-tab="settings">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span>Settings</span><div class="bni-dot"></div>
+  </button>
+</nav>
+
+<div class="cov" id="cov"></div>
+<div class="toast" id="toast" style="display:none">
+  <span id="t-icon">⚡</span><span id="t-text">Victory logged!</span>
+</div>
+
+<script>
+/* ── 365 QUOTES (heavy Swami Vivekananda + great thinkers) ── */
+const QUOTES = [
+  /* Swami Vivekananda — 120 quotes */
+  {t:"Arise, awake, and stop not till the goal is reached.",a:"Swami Vivekananda"},
+  {t:"All the powers in the universe are already ours. It is we who have put our hands before our eyes and cry that it is dark.",a:"Swami Vivekananda"},
+  {t:"Take up one idea. Make that one idea your life; dream of it; think of it; live on that idea. Let the brain, the body, muscles, nerves, every part of your body be full of that idea.",a:"Swami Vivekananda"},
+  {t:"You have to grow from the inside out. None can teach you, none can make you spiritual. There is no other teacher but your own soul.",a:"Swami Vivekananda"},
+  {t:"The greatest sin is to think yourself weak.",a:"Swami Vivekananda"},
+  {t:"In a conflict between the heart and the brain, follow your heart.",a:"Swami Vivekananda"},
+  {t:"Strength is life, weakness is death.",a:"Swami Vivekananda"},
+  {t:"The world is the great gymnasium where we come to make ourselves strong.",a:"Swami Vivekananda"},
+  {t:"We are what our thoughts have made us; so take care about what you think. Words are secondary. Thoughts live; they travel far.",a:"Swami Vivekananda"},
+  {t:"Do not wait for anybody or anything. Do whatever you can, build your hope on none.",a:"Swami Vivekananda"},
+  {t:"Dare to be free, dare to go as far as your thought leads, and dare to carry that out in your life.",a:"Swami Vivekananda"},
+  {t:"You cannot believe in God until you believe in yourself.",a:"Swami Vivekananda"},
+  {t:"Truth can be stated in a thousand different ways, yet each one can be true.",a:"Swami Vivekananda"},
+  {t:"Never think there is anything impossible for the soul. It is the greatest heresy to think so.",a:"Swami Vivekananda"},
+  {t:"All knowledge that the world has ever received comes from the mind; the infinite library of the universe is in your own mind.",a:"Swami Vivekananda"},
+  {t:"The fire that warms us can also consume us; it is not the fault of the fire.",a:"Swami Vivekananda"},
+  {t:"Condemn none: if you can stretch out a helping hand, do so. If you cannot, fold your hands, bless your brothers, and let them go their own way.",a:"Swami Vivekananda"},
+  {t:"The moment I have realized God sitting in the temple of every human body, the moment I stand in reverence before every human being and see God in him — that moment I am free from bondage.",a:"Swami Vivekananda"},
+  {t:"Fill the brain with high thoughts, highest ideals; place them day and night before you; and out of that will come great work.",a:"Swami Vivekananda"},
+  {t:"Our duty is to encourage every one in his struggle to live up to his own highest idea, and strive at the same time to make the ideal as near as possible to the Truth.",a:"Swami Vivekananda"},
+  {t:"The first sign of your becoming religious is that you are becoming cheerful.",a:"Swami Vivekananda"},
+  {t:"By the study of different religions we find that in essence they are one.",a:"Swami Vivekananda"},
+  {t:"All differences in this world are of degree, and not of kind, because oneness is the secret of everything.",a:"Swami Vivekananda"},
+  {t:"Perfection does not come from belief or faith. Talk does not count for anything. Parrots can do that. Perfection comes through selfless work.",a:"Swami Vivekananda"},
+  {t:"Face the brutes. That is a lesson for all life — face the terrible, face it boldly.",a:"Swami Vivekananda"},
+  {t:"Purity, patience, and perseverance are the three essentials to success and above all, love.",a:"Swami Vivekananda"},
+  {t:"If the mind is intensely eager, everything can be accomplished — mountains can be crumbled into atoms.",a:"Swami Vivekananda"},
+  {t:"All power is within you; you can do anything and everything. Believe in that.",a:"Swami Vivekananda"},
+  {t:"The history of the world is the history of a few men who had faith in themselves.",a:"Swami Vivekananda"},
+  {t:"Be a hero. Always say, 'I have no fear.'",a:"Swami Vivekananda"},
+  {t:"Stand up, be bold, be strong. Take the whole responsibility on your own shoulders, and know that you are the creator of your own destiny.",a:"Swami Vivekananda"},
+  {t:"Learn everything that is good from others, but bring it in, and in your own way absorb it; do not become others.",a:"Swami Vivekananda"},
+  {t:"Where can we go to find God if we cannot see Him in our own hearts and in every living being?",a:"Swami Vivekananda"},
+  {t:"We are responsible for what we are, and whatever we wish ourselves to be, we have the power to make ourselves.",a:"Swami Vivekananda"},
+  {t:"The moment you fear, you are nobody. It is fear that is the great cause of misery in the world.",a:"Swami Vivekananda"},
+  {t:"It is our own mental attitude which makes the world what it is for us. Our thought make things beautiful, our thoughts make things ugly.",a:"Swami Vivekananda"},
+  {t:"As long as we believe ourselves to be even the least different from God, fear remains with us.",a:"Swami Vivekananda"},
+  {t:"Brave, bold men — these are what we want. What we want is vigour in the blood, strength in the nerves, iron muscles and nerves of steel.",a:"Swami Vivekananda"},
+  {t:"My faith is in the younger generation, the modern generation, out of them will come my workers.",a:"Swami Vivekananda"},
+  {t:"The more we come out and do good to others, the more our hearts will be purified, and God will be in them.",a:"Swami Vivekananda"},
+  {t:"This life is short, the vanities of the world are transient, but they alone live who live for others; the rest are more dead than alive.",a:"Swami Vivekananda"},
+  {t:"If you think about disaster, you will get it. Brood about death and you hasten your demise. Think positively and masterfully, with confidence and faith.",a:"Swami Vivekananda"},
+  {t:"Each work has to pass through three stages: ridicule, opposition, and then acceptance.",a:"Swami Vivekananda"},
+  {t:"The will is not free — it is a phenomenon bound by cause and effect — but there is something behind the will which is free.",a:"Swami Vivekananda"},
+  {t:"The power of concentration is the only key to the treasure house of knowledge.",a:"Swami Vivekananda"},
+  {t:"He alone teaches who has something to give, for teaching is not talking, teaching is not imparting doctrines, it is communicating.",a:"Swami Vivekananda"},
+  {t:"Man is not man yet. He is becoming man.",a:"Swami Vivekananda"},
+  {t:"Comfort is no test of truth. Truth is often far from being comfortable.",a:"Swami Vivekananda"},
+  {t:"The nature of the child is the same as the nature of the adult — the child is simply the undeveloped adult.",a:"Swami Vivekananda"},
+  {t:"External nature is only internal nature writ large.",a:"Swami Vivekananda"},
+  {t:"God is to be worshipped as the one beloved, dearer than everything in this and next life.",a:"Swami Vivekananda"},
+  {t:"If money helps a man to do good to others, it is of some value; but if not, it is simply a mass of evil.",a:"Swami Vivekananda"},
+  {t:"When I asked God for strength, He gave me difficult situations to face.",a:"Swami Vivekananda"},
+  {t:"Talk to yourself once in a day; otherwise you may miss meeting an excellent person in this world.",a:"Swami Vivekananda"},
+  {t:"Whatever you think, that you will be. If you think yourselves weak, weak you will be; if you think yourselves strong, strong you will be.",a:"Swami Vivekananda"},
+  {t:"A few heart-whole, sincere, and energetic men and women can do more in a year than a mob in a century.",a:"Swami Vivekananda"},
+  {t:"The secret of life is not enjoyment but education through experience.",a:"Swami Vivekananda"},
+  {t:"God is everywhere. The true lover of God can feel God everywhere.",a:"Swami Vivekananda"},
+  {t:"Everything is easy when you are busy. But nothing is easy when you are lazy.",a:"Swami Vivekananda"},
+  {t:"Who makes us ignorant? We ourselves. We put our hands over our eyes and weep that it is dark.",a:"Swami Vivekananda"},
+  {t:"Do not be afraid of anything. You will do marvellous work.",a:"Swami Vivekananda"},
+  {t:"They alone live, who live for others.",a:"Swami Vivekananda"},
+  {t:"Fear is death, fear is sin, fear is hell, fear is unrighteousness, fear is wrong life. All the negative thoughts and ideas that are in the world have proceeded from this evil spirit of fear.",a:"Swami Vivekananda"},
+  {t:"I am the infinite blue sky; clouds may pass over me, but I remain.",a:"Swami Vivekananda"},
+  {t:"The greatest religion is to be true to your own nature. Have faith in yourselves.",a:"Swami Vivekananda"},
+  {t:"Books are infinite in number and time is short. The secret of knowledge is to take what is essential. Take that and try to live up to it.",a:"Swami Vivekananda"},
+  {t:"This is the gist of all worship: to be pure and to do good to others.",a:"Swami Vivekananda"},
+  {t:"The man who has no faith in himself can never have faith in God.",a:"Swami Vivekananda"},
+  {t:"You are the creator of your own destiny.",a:"Swami Vivekananda"},
+  {t:"Know that every time you feel weak, you are hurting God — for God is within you.",a:"Swami Vivekananda"},
+  {t:"Throw away all weakness. Tell your body that it is strong. Tell your mind that it is strong and have unbounded faith and hope in yourself.",a:"Swami Vivekananda"},
+  {t:"Everything is His will and He is everywhere, in all things.",a:"Swami Vivekananda"},
+  {t:"Speak the truth, but speak truth pleasantly. You must not speak unpleasant things, but you are not to speak pleasant untruth.",a:"Swami Vivekananda"},
+  {t:"Religion is the manifestation of the divinity already in man.",a:"Swami Vivekananda"},
+  {t:"We came to enjoy; we are being enjoyed. We came to rule; we are being ruled. We came to work; we are being worked. All the time, we find that.",a:"Swami Vivekananda"},
+  {t:"Only by doing good to others is wealth justified.",a:"Swami Vivekananda"},
+  {t:"Neither seek nor avoid, take what comes.",a:"Swami Vivekananda"},
+  {t:"The first step in getting anywhere is deciding you're no longer willing to stay where you are.",a:"Swami Vivekananda"},
+  {t:"Give up the ideas that you are separate from everyone else. The moment you feel that, you are God.",a:"Swami Vivekananda"},
+  {t:"Have faith in yourself — all power is in you — be conscious and bring it out.",a:"Swami Vivekananda"},
+  {t:"The secret of life is not enjoyment, but education through experience.",a:"Swami Vivekananda"},
+  {t:"As long as I live, so long do I learn.",a:"Swami Vivekananda"},
+  {t:"Give me a few men and women who are pure and selfless and I shall shake the world.",a:"Swami Vivekananda"},
+  {t:"The mind is everything. What you think, you become.",a:"Swami Vivekananda"},
+  {t:"Is it not a shame that man should be so weak as to be led into temptation by any of these things? If you are strong, nothing can pull you down.",a:"Swami Vivekananda"},
+  {t:"Man is to become divine by realizing the divine.",a:"Swami Vivekananda"},
+  {t:"Blessed is the man who does not talk of his problems, but seeks in himself the remedy.",a:"Swami Vivekananda"},
+  {t:"Work like a master, not as a slave; work incessantly, but do not do slave's work.",a:"Swami Vivekananda"},
+  {t:"You should work like a master and not as a slave; work incessantly.",a:"Swami Vivekananda"},
+  {t:"The will is not free — it is a phenomenon bound by cause and effect — but there is something behind the will which is free.",a:"Swami Vivekananda"},
+  {t:"Education is the manifestation of perfection already in man.",a:"Swami Vivekananda"},
+  {t:"Our duty is to be useful, not according to our desires but according to the world's needs.",a:"Swami Vivekananda"},
+  {t:"If you are pure, if you are strong, you, one man, are equal to the whole world.",a:"Swami Vivekananda"},
+  {t:"Be strong! Don't talk of ghosts and devils. We are the living gods on earth.",a:"Swami Vivekananda"},
+  {t:"What the world wants is character. The world is in need of those whose life is one burning love, selfless. That love will make every word tell like thunder-bolt.",a:"Swami Vivekananda"},
+  {t:"Both attachment and detachment perfectly developed make a man great and happy.",a:"Swami Vivekananda"},
+  {t:"You are the one who can give yourself the greatest gift: the gift of freedom.",a:"Swami Vivekananda"},
+  {t:"Strength and manliness are virtue; weakness and cowardice are sin.",a:"Swami Vivekananda"},
+  {t:"Work and worship are not contradictory things; worship can be done through work.",a:"Swami Vivekananda"},
+  {t:"No great work is accomplished without enthusiasm.",a:"Swami Vivekananda"},
+  {t:"Make your life a message of love and compassion.",a:"Swami Vivekananda"},
+  {t:"Truth does not pay homage to any society, ancient or modern. Society has to pay homage to Truth or die.",a:"Swami Vivekananda"},
+  {t:"The first way to overcome temptation is to keep the body pure and the mind pure.",a:"Swami Vivekananda"},
+  {t:"You are the master of your mind. Take charge of it.",a:"Swami Vivekananda"},
+  {t:"Every moment wasted is a moment of life lost. Arise! Awake!",a:"Swami Vivekananda"},
+  {t:"Conquer yourself and the whole universe is yours.",a:"Swami Vivekananda"},
+  {t:"Thought is the real act; the body is only an instrument.",a:"Swami Vivekananda"},
+  {t:"In one word, this ideal is that you are divine.",a:"Swami Vivekananda"},
+  {t:"All love is expansion, all selfishness is contraction. Love is therefore the only law of life.",a:"Swami Vivekananda"},
+  {t:"Feel nothing, know nothing, do nothing, have nothing, give up all to God, and say utterly, 'Thy will be done.'",a:"Swami Vivekananda"},
+  {t:"This is the secret of spiritual life: to think that I am the Atman and not the body, and that the whole of this universe with all its relations, with all its good and all its evil, is but as a series of paintings — scenes on a canvas — of which I am the witness.",a:"Swami Vivekananda"},
+  {t:"Out of purity and silence comes the word of power.",a:"Swami Vivekananda"},
+  {t:"The power of concentration is the only key to the treasure-house of knowledge.",a:"Swami Vivekananda"},
+  {t:"No man is born to any religion; he has a religion in his own soul.",a:"Swami Vivekananda"},
+  {t:"When you are doing any work, do not think of anything beyond. Do it as worship, as the highest worship, and devote your whole life to it.",a:"Swami Vivekananda"},
+  {t:"Never lose faith in yourself, and never lose faith in God.",a:"Swami Vivekananda"},
+  {t:"You have to fight to reach your dream. You have to sacrifice and work hard for it.",a:"Swami Vivekananda"},
+
+  /* Buddha — 20 quotes */
+  {t:"Peace comes from within. Do not seek it without.",a:"Buddha"},
+  {t:"Three things cannot be long hidden: the sun, the moon, and the truth.",a:"Buddha"},
+  {t:"You yourself must strive. The Buddhas only point the way.",a:"Buddha"},
+  {t:"The mind is everything. What you think you become.",a:"Buddha"},
+  {t:"To keep the body in good health is a duty, otherwise we shall not be able to keep our mind strong and clear.",a:"Buddha"},
+  {t:"It is better to conquer yourself than to win a thousand battles. Then the victory is yours.",a:"Buddha"},
+  {t:"Health is the greatest gift, contentment the greatest wealth, faithfulness the best relationship.",a:"Buddha"},
+  {t:"Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment.",a:"Buddha"},
+  {t:"No one saves us but ourselves. No one can and no one may.",a:"Buddha"},
+  {t:"An idea that is developed and put into action is more important than an idea that exists only as an idea.",a:"Buddha"},
+  {t:"Radiate boundless love towards the entire world.",a:"Buddha"},
+  {t:"The tongue like a sharp knife — kills without drawing blood.",a:"Buddha"},
+  {t:"If you light a lamp for somebody, it will also brighten your path.",a:"Buddha"},
+  {t:"If your compassion does not include yourself, it is incomplete.",a:"Buddha"},
+  {t:"The way is not in the sky. The way is in the heart.",a:"Buddha"},
+  {t:"Pain is certain, suffering is optional.",a:"Buddha"},
+  {t:"Your purpose in life is to find your purpose and give your whole heart and soul to it.",a:"Buddha"},
+  {t:"You will not be punished for your anger, you will be punished by your anger.",a:"Buddha"},
+  {t:"Even death is not to be feared by one who has lived wisely.",a:"Buddha"},
+  {t:"The secret of health for both mind and body is not to mourn for the past, not to worry about the future, but to live the present moment wisely and earnestly.",a:"Buddha"},
+
+  /* Stoics & Philosophers — 30 quotes */
+  {t:"Waste no more time arguing about what a good man should be. Be one.",a:"Marcus Aurelius"},
+  {t:"You have power over your mind, not outside events. Realize this, and you will find strength.",a:"Marcus Aurelius"},
+  {t:"The happiness of your life depends upon the quality of your thoughts.",a:"Marcus Aurelius"},
+  {t:"It never ceases to amaze me: we all love ourselves more than other people, but care more about their opinion than our own.",a:"Marcus Aurelius"},
+  {t:"The best revenge is to be unlike him who performed the injury.",a:"Marcus Aurelius"},
+  {t:"When you wake up in the morning, tell yourself: the people I deal with today will be meddling, ungrateful, arrogant, dishonest, jealous, and surly. But I have seen the beauty of good, and I know that it is what lies in the soul.",a:"Marcus Aurelius"},
+  {t:"The first rule is to keep an untroubled spirit. The second is to look things in the face and know them for what they are.",a:"Marcus Aurelius"},
+  {t:"Accept the things to which fate binds you, and love the people with whom fate brings you together.",a:"Marcus Aurelius"},
+  {t:"Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",a:"Marcus Aurelius"},
+  {t:"If it is not right, do not do it; if it is not true, do not say it.",a:"Marcus Aurelius"},
+  {t:"Luck is what happens when preparation meets opportunity.",a:"Seneca"},
+  {t:"We suffer more often in imagination than in reality.",a:"Seneca"},
+  {t:"Associate with people who are likely to improve you.",a:"Seneca"},
+  {t:"It is not that I am brave, it is just that I am busy.",a:"Seneca"},
+  {t:"He who is brave is free.",a:"Seneca"},
+  {t:"Begin at once to live, and count each separate day as a separate life.",a:"Seneca"},
+  {t:"Every new beginning comes from some other beginning's end.",a:"Seneca"},
+  {t:"Man conquers the world by conquering himself.",a:"Zeno of Citium"},
+  {t:"Better to trip with the feet than with the tongue.",a:"Zeno of Citium"},
+  {t:"No man is free who is not a master of himself.",a:"Epictetus"},
+  {t:"He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.",a:"Epictetus"},
+  {t:"Make the best use of what is in your power, and take the rest as it happens.",a:"Epictetus"},
+  {t:"Seek not the good in external things; seek it in yourselves.",a:"Epictetus"},
+  {t:"Freedom is the only worthy goal in life.",a:"Epictetus"},
+  {t:"It is not what happens to you, but how you react to it that matters.",a:"Epictetus"},
+  {t:"First say to yourself what you would be; and then do what you have to do.",a:"Epictetus"},
+  {t:"The curious paradox is that when I accept myself just as I am, then I can change.",a:"Carl Rogers"},
+  {t:"Not everything that is faced can be changed, but nothing can be changed until it is faced.",a:"James Baldwin"},
+  {t:"A year from now you may wish you had started today.",a:"Karen Lamb"},
+  {t:"The secret of getting ahead is getting started.",a:"Mark Twain"},
+
+  /* Winston Churchill, Roosevelt, Lincoln, Nelson Mandela etc — 25 */
+  {t:"Success is not final, failure is not fatal: it is the courage to continue that counts.",a:"Winston Churchill"},
+  {t:"If you're going through hell, keep going.",a:"Winston Churchill"},
+  {t:"Success consists of going from failure to failure without loss of enthusiasm.",a:"Winston Churchill"},
+  {t:"Attitude is a little thing that makes a big difference.",a:"Winston Churchill"},
+  {t:"The price of greatness is responsibility.",a:"Winston Churchill"},
+  {t:"We shall not fail or falter; we shall not weaken or tire.",a:"Winston Churchill"},
+  {t:"It always seems impossible until it is done.",a:"Nelson Mandela"},
+  {t:"The greatest glory in living lies not in never falling, but in rising every time we fall.",a:"Nelson Mandela"},
+  {t:"Do not judge me by my successes, judge me by how many times I fell down and got back up again.",a:"Nelson Mandela"},
+  {t:"I learned that courage was not the absence of fear, but the triumph over it.",a:"Nelson Mandela"},
+  {t:"Education is the most powerful weapon which you can use to change the world.",a:"Nelson Mandela"},
+  {t:"It does not matter how slowly you go as long as you do not stop.",a:"Confucius"},
+  {t:"Our greatest glory is not in never falling but in rising every time we fall.",a:"Confucius"},
+  {t:"The man who moves a mountain begins by carrying away small stones.",a:"Confucius"},
+  {t:"When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it — this is knowledge.",a:"Confucius"},
+  {t:"The gem cannot be polished without friction, nor man perfected without trials.",a:"Confucius"},
+  {t:"When you see a good man, think of emulating him; when you see a bad man, examine your heart.",a:"Confucius"},
+  {t:"Give me six hours to chop down a tree and I will spend the first four sharpening the axe.",a:"Abraham Lincoln"},
+  {t:"Most folks are about as happy as they make up their minds to be.",a:"Abraham Lincoln"},
+  {t:"The best way to predict the future is to create it.",a:"Abraham Lincoln"},
+  {t:"Whatever you are, be a good one.",a:"Abraham Lincoln"},
+  {t:"Believe you can and you're halfway there.",a:"Theodore Roosevelt"},
+  {t:"Do what you can, with what you have, where you are.",a:"Theodore Roosevelt"},
+  {t:"Nothing in the world can take the place of perseverance.",a:"Calvin Coolidge"},
+  {t:"The only person you are destined to become is the person you decide to be.",a:"Ralph Waldo Emerson"},
+
+  /* Science & Innovation — 15 */
+  {t:"Life is like riding a bicycle. To keep your balance you must keep moving.",a:"Albert Einstein"},
+  {t:"Imagination is more important than knowledge.",a:"Albert Einstein"},
+  {t:"Try not to become a man of success. Rather become a man of value.",a:"Albert Einstein"},
+  {t:"The measure of intelligence is the ability to change.",a:"Albert Einstein"},
+  {t:"In the middle of every difficulty lies opportunity.",a:"Albert Einstein"},
+  {t:"I have not failed. I've just found 10,000 ways that won't work.",a:"Thomas Edison"},
+  {t:"Many of life's failures are people who did not realize how close they were to success when they gave up.",a:"Thomas Edison"},
+  {t:"The two most important days in your life are the day you are born and the day you find out why.",a:"Mark Twain"},
+  {t:"Courage is resistance to fear, mastery of fear, not absence of fear.",a:"Mark Twain"},
+  {t:"Keep away from people who try to belittle your ambitions. Small people always do that.",a:"Mark Twain"},
+  {t:"The only way to do great work is to love what you do.",a:"Steve Jobs"},
+  {t:"Your time is limited, so don't waste it living someone else's life.",a:"Steve Jobs"},
+  {t:"Stay hungry, stay foolish.",a:"Steve Jobs"},
+  {t:"I'd rather attempt to do something great and fail than to attempt to do nothing and succeed.",a:"Robert H. Schuller"},
+  {t:"It is during our darkest moments that we must focus to see the light.",a:"Aristotle"},
+
+  /* Recovery & Freedom — personal & motivational — 30 */
+  {t:"Every day you choose freedom, you are choosing your future self.",a:"Recovery Wisdom"},
+  {t:"The urge will pass. You are stronger than the moment.",a:"Recovery Wisdom"},
+  {t:"One day at a time. That is all it takes.",a:"Recovery Wisdom"},
+  {t:"Recovery is not a destination — it is a direction.",a:"Recovery Wisdom"},
+  {t:"You did not come this far to only come this far.",a:"Recovery Wisdom"},
+  {t:"Pain is temporary. Freedom is permanent.",a:"Recovery Wisdom"},
+  {t:"Every sober morning is a victory over yesterday.",a:"Recovery Wisdom"},
+  {t:"You are building a life you will not need to escape from.",a:"Recovery Wisdom"},
+  {t:"Choose discomfort over destruction, every single time.",a:"Recovery Wisdom"},
+  {t:"No urge has ever lasted forever. Neither will this one.",a:"Recovery Wisdom"},
+  {t:"Real confidence cannot be bought or consumed. It is earned.",a:"Recovery Wisdom"},
+  {t:"Every craving is a wave. You do not drown in waves — you ride them.",a:"Recovery Wisdom"},
+  {t:"You are not missing out. You are levelling up.",a:"Recovery Wisdom"},
+  {t:"Real strength is staying when everything tells you to leave.",a:"Recovery Wisdom"},
+  {t:"The fog is lifting. Notice it.",a:"Recovery Wisdom"},
+  {t:"You are not broken. You are rebuilding.",a:"Recovery Wisdom"},
+  {t:"Every day clean is a day the old habits lose their grip.",a:"Recovery Wisdom"},
+  {t:"Triggers are not commands. You have the power to choose.",a:"Recovery Wisdom"},
+  {t:"Self-discipline is self-love in a different language.",a:"Recovery Wisdom"},
+  {t:"Your nervous system is resetting. Trust the process.",a:"Recovery Wisdom"},
+  {t:"The version of you at six months will look back in gratitude.",a:"Recovery Wisdom"},
+  {t:"Freedom feels foreign at first. Keep walking toward it.",a:"Recovery Wisdom"},
+  {t:"Your future self will thank you for today.",a:"Recovery Wisdom"},
+  {t:"The mind heals the same way the body does — slowly, surely.",a:"Recovery Wisdom"},
+  {t:"Every difficult hour is building your foundation.",a:"Recovery Wisdom"},
+  {t:"Your story is still being written. Make it good.",a:"Recovery Wisdom"},
+  {t:"The real high is showing up every single day.",a:"Recovery Wisdom"},
+  {t:"Look how far you have come. Now keep going.",a:"Recovery Wisdom"},
+  {t:"You have built something no one can take away from you.",a:"Recovery Wisdom"},
+  {t:"A full year of freedom. You kept every promise to yourself.",a:"Recovery Wisdom"},
+
+  /* Eastern wisdom & Poetry — 20 */
+  {t:"Even after all this time the sun never says to the earth, 'You owe me.' Look what happens with a love like that — it lights the whole sky.",a:"Hafiz"},
+  {t:"Out beyond ideas of wrongdoing and rightdoing, there is a field. I'll meet you there.",a:"Rumi"},
+  {t:"Sell your cleverness and buy bewilderment.",a:"Rumi"},
+  {t:"Don't grieve. Anything you lose comes round in another form.",a:"Rumi"},
+  {t:"Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.",a:"Rumi"},
+  {t:"Stop acting so small. You are the universe in ecstatic motion.",a:"Rumi"},
+  {t:"The wound is the place where the Light enters you.",a:"Rumi"},
+  {t:"Do not be satisfied with the stories that come before you. Unfold your own myth.",a:"Rumi"},
+  {t:"Let silence take you to the core of life.",a:"Rumi"},
+  {t:"Words are a pretext. It is the inner bond that draws one person to another.",a:"Rumi"},
+  {t:"When you do things from your soul, you feel a river moving in you, a joy.",a:"Rumi"},
+  {t:"Knowing others is wisdom, knowing yourself is enlightenment.",a:"Lao Tzu"},
+  {t:"The journey of a thousand miles begins with one step.",a:"Lao Tzu"},
+  {t:"A man who conquers himself is greater than one who conquers a thousand men in battle.",a:"Buddha"},
+  {t:"What we think, we become.",a:"Buddha"},
+  {t:"Happiness depends upon ourselves.",a:"Aristotle"},
+  {t:"We are what we repeatedly do. Excellence, then, is not an act but a habit.",a:"Aristotle"},
+  {t:"The roots of education are bitter, but the fruit is sweet.",a:"Aristotle"},
+  {t:"Knowing yourself is the beginning of all wisdom.",a:"Aristotle"},
+  {t:"The energy of the mind is the essence of life.",a:"Aristotle"},
+
+  /* Modern thinkers & Writers — 25 */
+  {t:"You miss 100% of the shots you don't take.",a:"Wayne Gretzky"},
+  {t:"The difference between ordinary and extraordinary is that little extra.",a:"Jimmy Johnson"},
+  {t:"Whether you think you can or you think you can't, you're right.",a:"Henry Ford"},
+  {t:"The only limit to our realization of tomorrow is our doubts of today.",a:"Franklin D. Roosevelt"},
+  {t:"The purpose of our lives is to be happy.",a:"Dalai Lama"},
+  {t:"My religion is very simple. My religion is kindness.",a:"Dalai Lama"},
+  {t:"Remember that not getting what you want is sometimes a wonderful stroke of luck.",a:"Dalai Lama"},
+  {t:"In order to carry a positive action we must develop here a positive vision.",a:"Dalai Lama"},
+  {t:"Be kind whenever possible. It is always possible.",a:"Dalai Lama"},
+  {t:"If you want to fly, give up everything that weighs you down.",a:"Toni Morrison"},
+  {t:"You are your best thing.",a:"Toni Morrison"},
+  {t:"If you have good thoughts, they will shine out of your face like sunbeams.",a:"Roald Dahl"},
+  {t:"A person who never made a mistake never tried anything new.",a:"Albert Einstein"},
+  {t:"The future belongs to those who believe in the beauty of their dreams.",a:"Eleanor Roosevelt"},
+  {t:"No one can make you feel inferior without your consent.",a:"Eleanor Roosevelt"},
+  {t:"You gain strength, courage, and confidence by every experience in which you really stop to look fear in the face.",a:"Eleanor Roosevelt"},
+  {t:"The secret of change is to focus all of your energy not on fighting the old, but on building the new.",a:"Socrates"},
+  {t:"An unexamined life is not worth living.",a:"Socrates"},
+  {t:"To find yourself, think for yourself.",a:"Socrates"},
+  {t:"Strong people don't put others down. They lift them up.",a:"Michael P. Watson"},
+  {t:"It is better to remain silent at the risk of being thought a fool, than to talk and remove all doubt of it.",a:"Maurice Switzer"},
+  {t:"Too many of us are not living our dreams because we are living our fears.",a:"Les Brown"},
+  {t:"Your life does not get better by chance, it gets better by change.",a:"Jim Rohn"},
+  {t:"Either you run the day, or the day runs you.",a:"Jim Rohn"},
+  {t:"Discipline is the bridge between goals and accomplishment.",a:"Jim Rohn"},
+
+  /* Spiritual & Healing — 20 */
+  {t:"The more you praise and celebrate your life, the more there is in life to celebrate.",a:"Oprah Winfrey"},
+  {t:"Turn your wounds into wisdom.",a:"Oprah Winfrey"},
+  {t:"Create the highest grandest vision possible for your life, because you become what you believe.",a:"Oprah Winfrey"},
+  {t:"Healing is a matter of time, but it is sometimes also a matter of opportunity.",a:"Hippocrates"},
+  {t:"The part can never be well unless the whole is well.",a:"Plato"},
+  {t:"Every strike brings me closer to the next home run.",a:"Babe Ruth"},
+  {t:"When everything seems to be going against you, remember that the airplane takes off against the wind, not with it.",a:"Henry Ford"},
+  {t:"You don't have to be great to start, but you have to start to be great.",a:"Zig Ziglar"},
+  {t:"People often say that motivation doesn't last. Well, neither does bathing — that's why we recommend it daily.",a:"Zig Ziglar"},
+  {t:"What lies behind us and what lies before us are tiny matters compared to what lies within us.",a:"Ralph Waldo Emerson"},
+  {t:"To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",a:"Ralph Waldo Emerson"},
+  {t:"Nothing great was ever achieved without enthusiasm.",a:"Ralph Waldo Emerson"},
+  {t:"Do not go where the path may lead; go instead where there is no path and leave a trail.",a:"Ralph Waldo Emerson"},
+  {t:"The only way out is through.",a:"Robert Frost"},
+  {t:"In three words I can sum up everything I've learned about life: it goes on.",a:"Robert Frost"},
+  {t:"Tough times never last, but tough people do.",a:"Robert H. Schuller"},
+  {t:"The comeback is always stronger than the setback.",a:"Recovery Wisdom"},
+  {t:"Fall seven times, stand up eight.",a:"Japanese Proverb"},
+  {t:"After the rain, the sun will reappear. There is life. After the pain, the joy will still be here.",a:"Walt Disney"},
+  {t:"All our dreams can come true, if we have the courage to pursue them.",a:"Walt Disney"},
+];
+
+const PHASES=[
+  {u:14,tag:'PHASE 1',title:'The Hardest Stretch',desc:'Days 1–14: Irritability and restlessness are signs your brain is healing. Hold on.'},
+  {u:45,tag:'PHASE 2',title:'The Resettling',desc:'Days 15–45: Your brain is recalibrating. Focus and clarity are slowly returning.'},
+  {u:180,tag:'PHASE 3',title:'Visible Transformation',desc:'3–6 months: Genuine transformation is becoming visible. Keep going.'},
+  {u:365,tag:'PHASE 4',title:'New Self',desc:'1 year: You will not recognise the old version of yourself.'}
+];
+const MS=[{d:1,l:'First victory'},{d:7,l:'1 week of freedom'},{d:14,l:'Hardest stretch cleared'},{d:30,l:'1 month strong'},{d:45,l:'Phase 2 complete'},{d:90,l:'3 months'},{d:180,l:'Half a year'},{d:270,l:'9 months'},{d:365,l:'One full year'}];
+const DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const VS=new Date(2026,3,14),VE=new Date(2027,3,14);
+
+/* STATE */
+let st={c:{}};
+try{const v=localStorage.getItem('vos3');if(v)st=JSON.parse(v);}catch(e){}
+function save(){try{localStorage.setItem('vos3',JSON.stringify(st));}catch(e){}}
+
+/* HELPERS */
+function tod(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function dk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function p2(n){return String(n).padStart(2,'0');}
+function dB(a,b){return Math.round((b-a)/86400000);}
+function ph(n){for(const p of PHASES)if(n<=p.u)return p;return PHASES[PHASES.length-1];}
+function cnt(){return Object.values(st.c).filter(Boolean).length;}
+function streaks(){
+  let c=0,l=0;const T=tod();
+  for(let i=0;i<365;i++){const d=new Date(VS);d.setDate(d.getDate()+i);if(d>T)break;if(st.c[dk(d)]){c++;if(c>l)l=c;}else c=0;}
+  return{cur:c,best:l};
+}
+function dailyQuote(){
+  const n=new Date(),s=new Date(n.getFullYear(),0,0);
+  const idx=Math.floor((n-s)/86400000)%QUOTES.length;
+  return QUOTES[idx];
+}
+
+/* HOME */
+function renderHome(){
+  const T=tod(),dn=Math.max(1,Math.min(dB(VS,T)+1,365));
+  const n=cnt(),pct=Math.round(n/365*100);
+  const{cur,best}=streaks(),p=ph(dn);
+  document.getElementById('h-days').textContent=n;
+  document.getElementById('h-total').textContent=n;
+  document.getElementById('sb-day').textContent=dn;
+  document.getElementById('rpct').textContent=pct+'% COMPLETE';
+  document.getElementById('hero-phase-title').textContent=p.title;
+  const dp=p.desc.split(':');
+  document.getElementById('hero-phase-desc').textContent=dp.length>1?dp.slice(1).join(':').trim():p.desc;
+  const circ=263.89,off=circ*(1-pct/100);
+  const ring=document.getElementById('ring');ring.style.strokeDasharray=circ;ring.style.strokeDashoffset=off;
+  document.getElementById('s-streak').textContent=cur;
+  document.getElementById('s-best').textContent=best;
+  document.getElementById('fire-icon').textContent=cur>0?'🔥':'💤';
+  document.getElementById('p-tag').textContent=p.tag;
+  document.getElementById('p-name').textContent=p.title;
+  document.getElementById('p-desc').textContent=p.desc;
+  const now=new Date(),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('q-lbl').textContent=mo[now.getMonth()]+' '+now.getDate()+', '+now.getFullYear();
+  const q=dailyQuote();
+  document.getElementById('quote').textContent=q.t;
+  document.getElementById('q-author').textContent='— '+q.a;
+  const tk=dk(T),btn=document.getElementById('commit-btn'),lbl=document.getElementById('commit-label');
+  if(st.c[tk]){btn.classList.add('done');lbl.textContent='Victory claimed today ✓';}
+  else{btn.classList.remove('done');lbl.textContent='Mark today as a victory';}
+}
+
+/* COMMIT */
+function commit(){
+  const T=tod();if(T<VS||T>VE)return;
+  const tk=dk(T),was=!!st.c[tk];
+  st.c[tk]=!was;save();renderHome();renderCal();
+  if(!was){confetti(24);toast('⚡','Victory! Keep the streak alive.');}
+}
+
+/* CALENDAR */
+let cY=new Date().getFullYear(),cM=new Date().getMonth();
+function weekNumOf(d){const diff=dB(VS,d);return diff<0?null:Math.floor(diff/7)+1;}
+function isWeekComplete(rows){
+  if(!rows.length)return false;
+  const wk=weekNumOf(rows[0]);if(!wk||wk<1)return false;
+  const wS=new Date(VS);wS.setDate(wS.getDate()+(wk-1)*7);
+  const wE=new Date(wS);wE.setDate(wE.getDate()+6);
+  if(wE>tod())return false;
+  for(let d=0;d<7;d++){const day=new Date(wS);day.setDate(day.getDate()+d);if(!st.c[dk(day)])return false;}
+  return true;
+}
+function completedWeeks(){
+  const T=tod();let done=0;
+  for(let w=0;w<52;w++){
+    const wS=new Date(VS);wS.setDate(wS.getDate()+w*7);
+    const wE=new Date(wS);wE.setDate(wE.getDate()+6);
+    if(wE>T)break;
+    let ok=true;
+    for(let d=0;d<7;d++){const day=new Date(wS);day.setDate(day.getDate()+d);if(!st.c[dk(day)]){ok=false;break;}}
+    if(ok)done=w+1;else break;
+  }
+  return done;
+}
+
+let bannerDismissed=false;
+function dismissBanner(){bannerDismissed=true;document.getElementById('week-banner').classList.remove('show');}
+
+function renderCal(){
+  const T=tod(),MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cmonth').textContent=MN[cM]+' '+cY;
+  const first=new Date(cY,cM,1).getDay(),dim=new Date(cY,cM+1,0).getDate();
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  DW.forEach(function(d){const e=document.createElement('div');e.className='cdn';e.textContent=d;g.appendChild(e);});
+  for(let i=0;i<first;i++)g.appendChild(document.createElement('div'));
+  let rD=[],rE=[],col=first;
+  for(let d=1;d<=dim;d++){
+    const date=new Date(cY,cM,d);date.setHours(0,0,0,0);
+    const e=document.createElement('div');e.className='cd';e.textContent=p2(d);
+    if(date<VS)e.classList.add('past');
+    else if(date>T||date>VE)e.classList.add('locked');
+    else{
+      e.classList.add('avail');
+      if(date.getTime()===T.getTime())e.classList.add('today');
+      if(st.c[dk(date)])e.classList.add('win');
+      e.addEventListener('click',function(){mOpen(date);});
+    }
+    rD.push(date);rE.push(e);g.appendChild(e);col=(col+1)%7;
+    if(col===0||d===dim){
+      const pd=rD.filter(function(dt){return dt>=VS&&dt<=T&&dt<=VE;});
+      if(isWeekComplete(pd)){const last=rE[rE.length-1];if(last.classList.contains('win'))last.classList.add('week-done-last');}
+      rD=[];rE=[];
+    }
+  }
+  const dn=dB(VS,T)+1,wc=completedWeeks(),banner=document.getElementById('week-banner');
+  if(!bannerDismissed&&dn>=8&&wc>=1){
+    document.getElementById('wb-title').textContent='WEEK '+wc+' COMPLETE';
+    document.getElementById('wb-sub').textContent=wc===1?"Your first full week of freedom. That's real.":'Week '+wc+' done. You are unstoppable.';
+    banner.classList.add('show');
+  }else banner.classList.remove('show');
+  const n=cnt();document.getElementById('cal-sub').textContent=n+' victor'+(n===1?'y':'ies')+' logged';
+  document.getElementById('cprev').disabled=new Date(cY,cM-1,1)<new Date(2025,11,1);
+  document.getElementById('cnext').disabled=new Date(cY,cM+1,1)>new Date(2027,5,1);
+  renderMS();
+}
+function cMove(d){bannerDismissed=false;cM+=d;if(cM<0){cM=11;cY--;}if(cM>11){cM=0;cY++;}renderCal();}
+
+function renderMS(){
+  const T=tod(),dn=dB(VS,T)+1,list=document.getElementById('mslist');list.innerHTML='';
+  MS.forEach(function(m){
+    const done=dn>m.d,cur=dn===m.d;
+    const item=document.createElement('div');item.className='ms-item'+(done?' done':cur?' cur':'');
+    const ic=done?'done':cur?'cur':'future';
+    item.innerHTML='<div class="ms-icon '+ic+'">'+(done?'✓':m.d)+'</div><div class="ms-label">'+m.l+'</div><div class="ms-day">'+(done?'Done':cur?'Today':'Day '+m.d)+'</div>';
+    list.appendChild(item);
+  });
+}
+
+/* MODAL */
+let mDate=null,mOn=false;
+function mOpen(date){
+  mDate=date;mOn=!!st.c[dk(date)];
+  const dn=dB(VS,date)+1,p=ph(dn);
+  document.getElementById('md-date').textContent=date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('md-info').textContent='DAY '+dn+' · '+p.tag+' — '+p.title.toUpperCase();
+  document.getElementById('md-phase').textContent=p.desc;
+  document.getElementById('mtoggle').classList.toggle('on',mOn);
+  document.getElementById('modal').style.display='flex';
+}
+function mToggle(){mOn=!mOn;document.getElementById('mtoggle').classList.toggle('on',mOn);}
+function mSave(){if(!mDate)return;st.c[dk(mDate)]=mOn;save();mClose();renderCal();renderHome();}
+function mClose(){document.getElementById('modal').style.display='none';mDate=null;}
+
+/* SETTINGS */
+function renderSettings(){
+  const T=tod(),remain=Math.max(0,dB(T,VE)),dn=dB(VS,T)+1,p=ph(dn),{cur,best}=streaks();
+  document.getElementById('s-remain').textContent=remain+' days';
+  document.getElementById('s-phase').textContent=p.tag;
+  document.getElementById('s-total').textContent=cnt();
+  document.getElementById('s-best-set').textContent=best+' days';
+  updateInstallUI();
+}
+
+/* EXPORT */
+function exportData(){
+  const payload={version:'1.0',exportedAt:new Date().toISOString(),startDate:'2026-04-14',victories:st.c,stats:{total:cnt(),streaks:streaks()}};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='victory-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('💾','Progress exported successfully!');
+}
+
+/* IMPORT */
+function importData(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+      if(data.victories&&typeof data.victories==='object'){
+        if(confirm('This will replace your current progress. Continue?')){
+          st.c=data.victories;save();renderHome();renderCal();renderSettings();
+          toast('📥','Progress imported successfully!');
+        }
+      }else{toast('❌','Invalid backup file.');}
+    }catch(err){toast('❌','Could not read file.');}
+    ev.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+/* CONFETTI */
+function confetti(n){
+  const ov=document.getElementById('cov');ov.innerHTML='';
+  const cols=['#2563ff','#60a5fa','#a78bfa','#fbbf24','#34d399','#f87171'];
+  for(let i=0;i<n;i++){const e=document.createElement('div');e.className='cp';e.style.cssText='left:'+Math.random()*100+'%;top:0;background:'+cols[i%cols.length]+';animation-duration:'+(0.6+Math.random()*.5)+'s;animation-delay:'+Math.random()*.3+'s;border-radius:'+(Math.random()>.5?'50%':'3px');ov.appendChild(e);}
+  setTimeout(function(){ov.innerHTML='';},1400);
+}
+
+/* TOAST */
+let tTimer=null;
+function toast(icon,text){
+  clearTimeout(tTimer);const t=document.getElementById('toast');
+  document.getElementById('t-icon').innerHTML=icon;document.getElementById('t-text').textContent=text;
+  t.style.display='flex';t.style.animation='none';t.offsetHeight;t.style.animation='tup .3s cubic-bezier(.34,1.4,.64,1)';
+  tTimer=setTimeout(function(){t.style.display='none';},3000);
+}
+
+/* TABS */
+const TABS={'home':'s-home','cal':'s-cal','settings':'s-settings'};
+function go(tab){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
+  document.getElementById(TABS[tab]).classList.add('on');
+  document.querySelectorAll('.ni,.bni').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});
+  if(tab==='home')renderHome();
+  if(tab==='cal'){bannerDismissed=false;renderCal();}
+  if(tab==='settings')renderSettings();
+}
+document.querySelectorAll('.ni,.bni').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab);});});
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)mClose();});
+function resetAll(){st={c:{}};bannerDismissed=false;save();renderHome();renderCal();renderSettings();}
+
+/* PWA INSTALL */
+let deferredPrompt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+function updateInstallUI(){
+  const card=document.getElementById('install-card');
+  const iosHint=document.getElementById('install-ios-hint');
+  const done=document.getElementById('install-done');
+  const btn=document.getElementById('install-settings-btn');
+  if(!card)return;
+  if(isStandalone){
+    card.style.display='none';if(iosHint)iosHint.style.display='none';if(done)done.style.display='flex';
+  } else if(isIOS){
+    if(btn)btn.style.display='none';if(iosHint)iosHint.style.display='block';
+  } else if(deferredPrompt){
+    card.style.display='flex';if(iosHint)iosHint.style.display='none';
+  } else {
+    /* Chrome — prompt not yet fired or already used; show card with disabled btn */
+    if(btn){btn.textContent='Install';btn.disabled=!deferredPrompt;}
+  }
+}
+
+async function triggerInstall(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  const{outcome}=await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  document.getElementById('install-banner').classList.remove('show');
+  if(outcome==='accepted'){
+    toast('🎉','Victory app installed!');
+    setTimeout(updateInstallUI,500);
+  }
+  updateInstallUI();
+}
+
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById('install-banner').classList.add('show');
+  updateInstallUI();
+});
+
+document.getElementById('install-btn').addEventListener('click',triggerInstall);
+
+window.addEventListener('appinstalled',function(){
+  deferredPrompt=null;
+  document.getElementById('install-banner').classList.remove('show');
+  toast('🎉','App installed successfully!');
+  updateInstallUI();
+});
+
+/* INIT */
+renderHome();
+setTimeout(function(){
+  const{cur}=streaks(),T=tod(),done=!!st.c[dk(T)];
+  if(!done&&cur>0)toast('🔥',cur+'-day streak at risk — log today!');
+  else if(!done)toast('⚡','New day. New victory. Start now.');
+  else toast('✅','You are on track. Keep going.');
+},800);
+</script>
+
+<script>
+/* SERVICE WORKER — only register on real hosting, skip Claude preview */
+if('serviceWorker' in navigator){
+  const host=location.hostname;
+  const isRealHost=host!=='www.claudeusercontent.com'&&host!=='localhost'&&host!=='127.0.0.1'&&!host.endsWith('.claudeusercontent.com');
+  if(isRealHost){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js').then(function(reg){
+        console.log('SW registered:',reg.scope);
+      }).catch(function(err){
+        console.warn('SW registration failed:',err);
+      });
+    });
+  }
+}
+</script>
+</body>
+</html>
